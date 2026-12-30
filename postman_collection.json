@@ -1,0 +1,134 @@
+{
+ "info": {
+  "name": "Event Booking",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "item": [
+  {
+   "name": "Create user (201)",
+   "request": {
+    "method": "POST",
+    "url": "http://localhost:8080/api/users",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"name\": \"Sami\", \"email\": \"sami@example.com\"}"
+    }
+   }
+  },
+  {
+   "name": "Create event (201)",
+   "request": {
+    "method": "POST",
+    "url": "http://localhost:8080/api/events",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"title\": \"Tech Day\", \"availableSeats\": 5}"
+    }
+   }
+  },
+  {
+   "name": "Book 2 seats (201)",
+   "request": {
+    "method": "POST",
+    "url": "http://localhost:8080/api/bookings",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"userId\": 1, \"eventId\": 1, \"seats\": 2}"
+    }
+   }
+  },
+  {
+   "name": "Check seats left (200)",
+   "request": {
+    "method": "GET",
+    "url": "http://localhost:8080/api/events/1"
+   }
+  },
+  {
+   "name": "Invalid data (400)",
+   "request": {
+    "method": "POST",
+    "url": "http://localhost:8080/api/bookings",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"userId\": 1, \"eventId\": 1, \"seats\": 0}"
+    }
+   }
+  },
+  {
+   "name": "Unknown event (404)",
+   "request": {
+    "method": "POST",
+    "url": "http://localhost:8080/api/bookings",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"userId\": 1, \"eventId\": 99, \"seats\": 1}"
+    }
+   }
+  },
+  {
+   "name": "Too many seats (409)",
+   "request": {
+    "method": "POST",
+    "url": "http://localhost:8080/api/bookings",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"userId\": 1, \"eventId\": 1, \"seats\": 50}"
+    }
+   }
+  },
+  {
+   "name": "Stop event-service first (503)",
+   "request": {
+    "method": "POST",
+    "url": "http://localhost:8080/api/bookings",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"userId\": 1, \"eventId\": 1, \"seats\": 1}"
+    }
+   }
+  }
+ ]
+}

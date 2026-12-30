@@ -1,0 +1,20 @@
+server:
+  port: 8080
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: user
+              uri: ${USER_URL:http://localhost:8081}
+              predicates:
+                - Path=/api/users/**
+            - id: event
+              uri: ${EVENT_URL:http://localhost:8082}
+              predicates:
+                - Path=/api/events/**
+            - id: booking
+              uri: ${BOOKING_URL:http://localhost:8083}
+              predicates:
+                - Path=/api/bookings/**

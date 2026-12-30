@@ -1,6 +1,6 @@
 # Event Booking - Microservices
 
-Team: *team name* - *member names*
+Team: Ahmed Fetoui
 
 ## Run
     docker compose up --build
